@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}{{ page_title|default('EURL DG BAT') }}{% endblock %}</title>
+    <script type="text/javascript" src="/bundles/tarteaucitron/tarteaucitron_services.js"></script>
+<script type="text/javascript" src="/bundles/tarteaucitron/tarteaucitron.js"></script>
+<script type="text/javascript"
+        id="init_tac"
+        data-iconposition="BottomLeft"
+        data-bodyposition="bottom"
+        data-iconsrc="/bundles/tarteaucitron/logo-cookies.svg"
+        src="/bundles/tarteaucitron/inittarteaucitron.js"></script>
+
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+                            <link rel="stylesheet" href="/css/5ccad3b.css" type="text/css"/>
+                                <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">    <link rel="shortcut icon" type="image/png" href="/uploads/media/images/cms/medias/640ef949ee9456dad9fd55fadff854aeea8781dc.png"/><meta name="keywords" content="{{ meta_keywords|default('') }}"/>
+    <meta name="description" content="{{ meta_description|default('') }}"/>
+
+    {% block head_extra %}{% endblock %}
+
+                        <script src="/js/88d60ce.js"></script>
+                <style>
+                {{ settings.custom_css|default('')|raw }}
+            </style>
+
+            <!-- Matomo -->
+<script type="text/javascript">
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="{{ settings.matomo_url|default('https://vistalid-statistiques.fr/') }}";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '{{ settings.matomo_site_id|default('4134') }}']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+
+
+</head>
+<body class="container-fluid row {% block body_class %}{% endblock %}">
+<div class="container-fluid">
+
+            <nav class="sidebar" id="sidebar">
+            <div class="sidebar-sticky">
+                <div class="sidebar-header" href="/fr">
+                                            <img  alt="logo (3)"  title="logo (3)"  src="/uploads/media/images/cms/medias/thumb_/cms/medias/62fde913472bb_images_small.png"  width="184"  height="200"  srcset="/uploads/media/images/cms/medias/thumb_/cms/medias/62fde913472bb_images_picto.png 23w, /uploads/media/images/cms/medias/thumb_/cms/medias/62fde913472bb_images_small.png 184w, /uploads/media/images/cms/medias/thumb_/cms/medias/62fde913472bb_images_medium.png 1000w, /uploads/media/images/cms/medias/thumb_/cms/medias/62fde913472bb_images_large.png 2300w, /uploads/media/images/cms/medias/6f4981eba5a723dffc77782689140971f9efa0dd.png 367w"  sizes="(max-width: 184px) 100vw, 184px"  loading="lazy" />
+                        <div class="container-fluid text-center p-3">
+                            <strong>{{ settings.company_name|default('EURL DG BAT') }}</strong>
+                        </div>
+                                    </div>
+                                                                                                <ul class="list-unstyled components">
+{% for item in menu_items %}
+
+                <li class="{{ item.cssClass|default('') }}">                    <a class="nav-link" href="/{{ item.url }}">{{ item.label }}</a>
+
+
+
+    </li>
+
+{% endfor %}
+
+    </ul>
+
+
+
+                <div class="social-network">
+                                    </div>
+            </div>
+        </nav>
+
+    <div role="main" id="content"
+         class="">
+                <div class="container-fluid">
+                            <button type="button" class="hamburger is-open" id="sidebarCollapse" aria-label="Nav bar">
+                    <span class="hamb-top"></span>
+                    <span class="hamb-middle"></span>
+                    <span class="hamb-bottom"></span>
+                    <span class="hamb-menu">Menu</span>
+                </button>
+                            <div>
+{% block content %}{% endblock %}
+
+    </div>
+        </div>
+        <div class="picfixed text-bloc-content">
+            <div class="animation-content" data-aos="fade-down">
+                <p><a href="https://www.fnaim.fr"><img src="/uploads/media/images/cms/medias/thumb_/cms/medias/62fe3dd28fb1b_images_small.png"></a></p>
+
+            </div>
+        </div>
+        <footer class="footer-content">
+            <div class="container text-center seo-content">
+                <a class="btn btn-seo" data-toggle="collapse" href="#frequently_searched" role="button"
+                   aria-expanded="false" aria-controls="frequently_searched">
+                    Recherches fréquentes
+                </a>
+                <div class="collapse" id="frequently_searched">
+{% for link in seo_links %}
+                                            <a href="{{ link.url }}">{{ link.label }} - </a>
+{% endfor %}
+                                    </div>
+            </div>
+            <div class="container-fluid informations-seo-content d-flex justify-content-center">
+                <p>
+                    &copy; <a href="https://www.vistalid.fr/">Vistalid</a> - {{ "now"|date("Y") }}
+                    - Tous droits réservés -<a href="/fr/page/mentions-legales"> Mentions légales</a></p>
+            </div>
+        </footer>
+    </div>
+            <a href="#content" class="scrollTop" style="display: none;"><i class="icofont-long-arrow-up icofont-2x"></i></a>
+    </div>
+                <script src="/js/bf73663.js"></script>
+    </body>
+</html>

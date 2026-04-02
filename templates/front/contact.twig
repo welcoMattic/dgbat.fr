@@ -1,0 +1,16 @@
+{% extends 'front/layout.twig' %}
+
+{% block body_class %}{{ page.bodyClass|default('page-contact') }}{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="/bundles/prrecaptcha/css/recaptcha.css"/>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ settings.recaptcha_site_key|default('') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% for section in page.sections %}
+{% if section.published %}
+{{ section.contentHtml|raw }}
+{% endif %}
+{% endfor %}
+{% endblock %}

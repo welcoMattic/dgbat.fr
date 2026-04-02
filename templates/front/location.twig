@@ -1,0 +1,149 @@
+{% extends 'front/layout.twig' %}
+
+{% block body_class %}{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="/bundles/prrecaptcha/css/recaptcha.css"/>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ settings.recaptcha_site_key|default('') }}" async defer></script>
+{% endblock %}
+
+{% set service = location.serviceCategory %}
+{% set city = location.city %}
+{% set description = location.renderedDescription %}
+
+{% block content %}
+        <div class="container-fluid seo-page">
+        <div class="container-fluid banner-content"
+{% if service.bannerImage %}
+                                    style="background: url('{{ service.bannerImage.thumbnailPath('large') }}') no-repeat center center; background-size: cover;"
+{% endif %}
+                        >
+            <h1 class="display-3">{{ service.displayName }} {{ city.displayName }}</h1>
+        </div>
+        <div class="container-fluid">
+            <div class="row informations-seo-content">
+                <div class="col-md-6 col-sm-12 image-content">
+{% if service.sidebarImage %}
+                                            <img  alt="logo (3)"  title="logo (3)"  src="{{ service.sidebarImage.thumbnailPath('medium') }}"  width="1000"  height="1090"  srcset="{{ service.sidebarImage.thumbnailPath('picto') }} 23w, {{ service.sidebarImage.thumbnailPath('small') }} 184w, {{ service.sidebarImage.thumbnailPath('medium') }} 1000w, {{ service.sidebarImage.thumbnailPath('large') }} 2300w, {{ service.sidebarImage.publicPath }} 367w"  sizes="(max-width: 1000px) 100vw, 1000px"  class="img-fluid"  loading="lazy" />
+{% endif %}
+                                    </div>
+                <div class="col-md-6 col-sm-12 text-content">
+                    <h2 class="display-3">{{ service.displayName }} à {{ city.displayName }}</h2>
+                    <p>{{ description|raw }}</p>
+                    <div class="container text-right">
+                        <a href="/fr/page/accueil" class="btn btn-seo"><i
+                                    class="icofont-info-square"></i> En savoir plus
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+                    <div>
+                <div class="container-fluid form-content">
+                    <div class="container-fluid title-form">
+                        <strong>Contactez nous</strong>
+                    </div>
+                                            <div class="container">
+                                                    </div>
+                                        <form name="front_contact" method="post" action="/fr/page/{{ service.slug }}/{{ city.slug }}">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="text" id="front_contact_first_name" name="front_contact[first_name]" required="required" class="form-control" placeholder="Prénom" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="text" id="front_contact_last_name" name="front_contact[last_name]" required="required" class="form-control" placeholder="Nom" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="tel" id="front_contact_phone" name="front_contact[phone]" class="form-control" placeholder="Téléphone" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="email" id="front_contact_email" name="front_contact[email]" required="required" class="form-control" placeholder="Email" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12 mt-1">
+                                <div class="form-group">
+                                    <input type="text" id="front_contact_subject" name="front_contact[subject]" required="required" class="form-control" placeholder="Objet" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12 mt-1">
+                                <div class="form-group ">
+                                    <textarea id="front_contact_message" name="front_contact[message]" required="required" class="form-control" placeholder="Message" rows="6"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 mt-1">
+                                <div class="form-group">
+                                    <label>Combien font
+                                        {{ captcha_question }}</label>
+                                    <select id="front_contact_question" name="front_contact[question]" class="form-control">{% for i in 0..20 %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="form-group ">
+                                    <div class="form-check">
+                                        <input type="checkbox" id="front_contact_legal" name="front_contact[legal]" required="required" class="form-check-input" value="1" />
+                                        <label class="form-check-label"
+                                               for="contact_submit_contact">En cochant cette case, j&#039;accepte les conditions particulières ci-dessous **</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 mt-1">
+                                <div class="form-group text-right">
+                                    <button type="submit" id="front_contact_submit_contact" name="front_contact[submit_contact]" class="btn btn-contact-form">Envoyer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="front_contact_contact_verification" name="front_contact[contact_verification]" value="{{ captcha_answer }}" />
+                    <input type="hidden" id="front_contact_selected_society" name="front_contact[selected_society]" value="{{ settings.company_email|default('mep79800@gmail.com') }}" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var recaptchaField = document.getElementById('front_contact_captcha');
+            if (!recaptchaField) return;
+
+            var form = recaptchaField.closest('form');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                if (recaptchaField.value) return;
+
+                e.preventDefault();
+
+                grecaptcha.ready(function () {
+                    grecaptcha.execute('{{ settings.recaptcha_site_key|default('') }}', {
+                        action: 'form'
+                    }).then(function (token) {
+                        recaptchaField.value = token;
+                        form.submit();
+                    });
+                });
+            });
+        });
+    </script>
+
+    <input type="hidden" id="front_contact_captcha" name="front_contact[captcha]" />
+
+            <div class="recaptcha-text">
+            Ce site est protégé par reCAPTCHA. Les
+    <a href="https://policies.google.com/privacy">règles de confidentialité</a>  et les
+    <a href="https://policies.google.com/terms">conditions d'utilisation</a>  de Google s'appliquent.
+
+        </div>
+    <input type="hidden" id="front_contact__token" name="front_contact[_token]" value="{{ csrf_token('front_contact') }}" /></form>
+                    <div class="container">
+                        <p class="legal-form">**
+                            Les données personnelles communiquées sont nécessaires aux fins de vous contacter et sont enregistrées dans un fichier informatisé. Elles sont destinées à  et ses sous-traitants dans le seul but de répondre à votre message. Les données collectées seront communiquées aux seuls destinataires suivants:   . Vous disposez de droits d'accès, de rectification, d'effacement, de portabilité, de limitation, d'opposition, de retrait de votre consentement à tout moment et du droit d'introduire une réclamation auprès d'une autorité de contrôle, ainsi que d'organiser le sort de vos données post-mortem. Vous pouvez exercer ces droits par voie postale à l'adresse  ou par courrier électronique à l'adresse . Un justificatif d'identité pourra vous être demandé. Nous conservons vos données pendant la période de prise de contact puis pendant la durée de prescription légale aux fins probatoires et de gestion des contentieux. Vous avez le droit de vous inscrire sur la liste d'opposition au démarchage téléphonique, disponible à cette adresse: <a target='_blank' href='https://www.bloctel.gouv.fr/'>Bloctel.gouv.fr</a>. Consultez le site cnil.fr pour plus d'informations sur vos droits.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            </div>
+{% endblock %}

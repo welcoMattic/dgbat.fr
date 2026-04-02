@@ -1,0 +1,41 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Paramètres{% endblock %}
+
+{% block main %}
+<form method="post" action="{{ path('admin_settings') }}">
+
+    {% for flash in app.flashes('success') %}
+        <div class="alert alert-success">{{ flash }}</div>
+    {% endfor %}
+
+    {% for section, sectionFields in fields %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">{{ section }}</h5>
+            </div>
+            <div class="card-body">
+                {% for key, config in sectionFields %}
+                    <div class="mb-3 row">
+                        <label for="settings_{{ key }}" class="col-sm-3 col-form-label">{{ config.label }}</label>
+                        <div class="col-sm-9">
+                            <input type="{{ config.type }}"
+                                   id="settings_{{ key }}"
+                                   name="settings[{{ key }}]"
+                                   value="{{ values[key]|default('') }}"
+                                   class="form-control{% if config.type == 'color' %} form-control-color{% endif %}"
+                                   {% if config.type == 'color' %}style="max-width: 100px;"{% endif %}>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="text-end">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa fa-save"></i> Enregistrer
+        </button>
+    </div>
+</form>
+{% endblock %}

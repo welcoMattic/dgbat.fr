@@ -1,0 +1,4 @@
+{% set count = field.value|length %}
+<a href="{{ ea_url().setController('App\\\\Controller\\\\Admin\\\\PageSectionCrudController').setAction('index').set('filters[page]', entity.instance.id) }}" class="badge bg-primary text-decoration-none">
+    {{ count }} bloc{{ count > 1 ? 's' : '' }}
+</a>
