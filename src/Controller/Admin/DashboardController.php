@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem as EaMenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -25,6 +26,12 @@ class DashboardController extends AbstractDashboardController
             ->setTitle('EURL DG BAT')
             ->setFaviconPath('/uploads/media/images/cms/medias/640ef949ee9456dad9fd55fadff854aeea8781dc.png')
             ->setLocales(['fr']);
+    }
+
+    public function configureAssets(): Assets
+    {
+        return Assets::new()
+            ->addCssFile('styles/admin.css');
     }
 
     public function configureMenuItems(): iterable

@@ -1,0 +1,28 @@
+/* Widen the edit/new form layout */
+.ea-edit .content-wrapper,
+.ea-new .content-wrapper {
+    max-width: 100%;
+}
+
+.ea-edit .main-content,
+.ea-new .main-content {
+    max-width: 100%;
+}
+
+/* Make form fields use full available width */
+.ea-edit .col-md-10,
+.ea-new .col-md-10 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/* Widen the WYSIWYG (Trix) editor */
+trix-editor {
+    min-height: 500px;
+}
+
+/* Also widen textareas */
+.ea-edit textarea,
+.ea-new textarea {
+    min-height: 200px;
+}
